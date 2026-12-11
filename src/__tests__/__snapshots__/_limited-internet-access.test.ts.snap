@@ -926,7 +926,7 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
       },
       "Type": "AWS::EC2::SecurityGroupEgress",
     },
-    "githubgitIPv4e7c3a38b1617b45a55a564e3ed675953da203524": {
+    "githubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ec": {
       "Properties": {
         "AddressFamily": "IPv4",
         "Entries": [
@@ -1048,10 +1048,7 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "48.200.82.112/28",
           },
           {
-            "Cidr": "48.202.10.80/28",
-          },
-          {
-            "Cidr": "48.202.91.176/28",
+            "Cidr": "48.202.0.0/17",
           },
           {
             "Cidr": "48.202.248.32/28",
@@ -1087,7 +1084,16 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "172.130.0.0/16",
           },
           {
+            "Cidr": "172.131.120.80/28",
+          },
+          {
+            "Cidr": "172.134.0.0/17",
+          },
+          {
             "Cidr": "172.139.64.112/28",
+          },
+          {
+            "Cidr": "172.170.96.144/28",
           },
           {
             "Cidr": "172.182.252.128/29",
@@ -1105,12 +1111,12 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "192.30.252.0/22",
           },
         ],
-        "MaxEntries": 58,
+        "MaxEntries": 60,
         "PrefixListName": "github.git.IPv4",
       },
       "Type": "AWS::EC2::PrefixList",
     },
-    "githubgitIPv4e7c3a38b1617b45a55a564e3ed675953da2035242F71B545": {
+    "githubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ec232B6F16": {
       "Properties": {
         "GroupDescription": "TestStack/github.git-IPv4",
         "Tags": [
@@ -1125,19 +1131,19 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
       },
       "Type": "AWS::EC2::SecurityGroup",
     },
-    "githubgitIPv4e7c3a38b1617b45a55a564e3ed675953da203524toTestStackgithubgitIPv4e7c3a38b1617b45a55a564e3ed675953da2035244430F32D5F8": {
+    "githubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ectoTestStackgithubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ec44366367A76": {
       "Properties": {
         "Description": "to github.git (IPv4)",
         "DestinationPrefixListId": {
           "Fn::GetAtt": [
-            "githubgitIPv4e7c3a38b1617b45a55a564e3ed675953da203524",
+            "githubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ec",
             "PrefixListId",
           ],
         },
         "FromPort": 443,
         "GroupId": {
           "Fn::GetAtt": [
-            "githubgitIPv4e7c3a38b1617b45a55a564e3ed675953da2035242F71B545",
+            "githubgitIPv413e9549f25179a51a03d92b07cafabd7bde668ec232B6F16",
             "GroupId",
           ],
         },
@@ -1146,7 +1152,7 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
       },
       "Type": "AWS::EC2::SecurityGroupEgress",
     },
-    "githubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd33": {
+    "githubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f45": {
       "Properties": {
         "AddressFamily": "IPv4",
         "Entries": [
@@ -1268,10 +1274,7 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "48.200.82.112/28",
           },
           {
-            "Cidr": "48.202.10.80/28",
-          },
-          {
-            "Cidr": "48.202.91.176/28",
+            "Cidr": "48.202.0.0/17",
           },
           {
             "Cidr": "48.202.248.40/32",
@@ -1307,7 +1310,16 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "172.130.0.0/16",
           },
           {
+            "Cidr": "172.131.120.80/28",
+          },
+          {
+            "Cidr": "172.134.0.0/17",
+          },
+          {
             "Cidr": "172.139.64.112/28",
+          },
+          {
+            "Cidr": "172.170.96.144/28",
           },
           {
             "Cidr": "172.182.252.128/29",
@@ -1325,12 +1337,12 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
             "Cidr": "192.30.252.0/22",
           },
         ],
-        "MaxEntries": 58,
+        "MaxEntries": 60,
         "PrefixListName": "github.web.IPv4",
       },
       "Type": "AWS::EC2::PrefixList",
     },
-    "githubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd33038DECDE": {
+    "githubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f451BC2AFD8": {
       "Properties": {
         "GroupDescription": "TestStack/github.web-IPv4",
         "Tags": [
@@ -1345,19 +1357,19 @@ exports[`createRestrictedSecurityGroups creates the correct resources 1`] = `
       },
       "Type": "AWS::EC2::SecurityGroup",
     },
-    "githubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd33toTestStackgithubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd3344344BDAEAB": {
+    "githubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f45toTestStackgithubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f454438EBA6506": {
       "Properties": {
         "Description": "to github.web (IPv4)",
         "DestinationPrefixListId": {
           "Fn::GetAtt": [
-            "githubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd33",
+            "githubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f45",
             "PrefixListId",
           ],
         },
         "FromPort": 443,
         "GroupId": {
           "Fn::GetAtt": [
-            "githubwebIPv456d4c0bf491d16dda99833f82be9f282fb34cd33038DECDE",
+            "githubwebIPv42093b03a0f9de746b5cc63ca96b06576edd02f451BC2AFD8",
             "GroupId",
           ],
         },
