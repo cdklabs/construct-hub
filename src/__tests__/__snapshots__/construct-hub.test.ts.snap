@@ -2472,60 +2472,22 @@ Direct link to the function: /lambda/home#/functions/",
         },
         "AlarmName": "Test/ConstructHub/Ingestion/DLQNotEmpty",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
-        "EvaluationPeriods": 2,
-        "Metrics": [
+        "Dimensions": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "ReturnData": true,
-          },
-          {
-            "Id": "m1",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "ConstructHubIngestionDLQ3E96A5F2",
+                "QueueName",
+              ],
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
           },
         ],
+        "EvaluationPeriods": 2,
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Period": 60,
+        "Statistic": "Maximum",
         "Threshold": 1,
         "TreatMissingData": "notBreaching",
       },
@@ -5955,13 +5917,8 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
         "EvaluationPeriods": 2,
         "Metrics": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "Label": "Dead-Letter Queue not empty",
-            "ReturnData": true,
-          },
-          {
             "Id": "m1",
+            "Label": "Dead-Letter Queue not empty",
             "MetricStat": {
               "Metric": {
                 "Dimensions": [
@@ -5978,33 +5935,10 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Namespace": "AWS/SQS",
               },
-              "Period": 300,
+              "Period": 60,
               "Stat": "Maximum",
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubOrchestrationDLQ9C6D9BD4",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
+            "ReturnData": true,
           },
         ],
         "Threshold": 1,
@@ -17255,60 +17189,22 @@ Direct link to the function: /lambda/home#/functions/",
         },
         "AlarmName": "Test/ConstructHub/Ingestion/DLQNotEmpty",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
-        "EvaluationPeriods": 2,
-        "Metrics": [
+        "Dimensions": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "ReturnData": true,
-          },
-          {
-            "Id": "m1",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "ConstructHubIngestionDLQ3E96A5F2",
+                "QueueName",
+              ],
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
           },
         ],
+        "EvaluationPeriods": 2,
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Period": 60,
+        "Statistic": "Maximum",
         "Threshold": 1,
         "TreatMissingData": "notBreaching",
       },
@@ -20818,13 +20714,8 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
         "EvaluationPeriods": 2,
         "Metrics": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "Label": "Dead-Letter Queue not empty",
-            "ReturnData": true,
-          },
-          {
             "Id": "m1",
+            "Label": "Dead-Letter Queue not empty",
             "MetricStat": {
               "Metric": {
                 "Dimensions": [
@@ -20841,33 +20732,10 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Namespace": "AWS/SQS",
               },
-              "Period": 300,
+              "Period": 60,
               "Stat": "Maximum",
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubOrchestrationDLQ9C6D9BD4",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
+            "ReturnData": true,
           },
         ],
         "Threshold": 1,
@@ -31916,60 +31784,22 @@ Direct link to the function: /lambda/home#/functions/",
         },
         "AlarmName": "Test/ConstructHub/Ingestion/DLQNotEmpty",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
-        "EvaluationPeriods": 2,
-        "Metrics": [
+        "Dimensions": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "ReturnData": true,
-          },
-          {
-            "Id": "m1",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "ConstructHubIngestionDLQ3E96A5F2",
+                "QueueName",
+              ],
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
           },
         ],
+        "EvaluationPeriods": 2,
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Period": 60,
+        "Statistic": "Maximum",
         "Threshold": 1,
         "TreatMissingData": "notBreaching",
       },
@@ -35399,13 +35229,8 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
         "EvaluationPeriods": 2,
         "Metrics": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "Label": "Dead-Letter Queue not empty",
-            "ReturnData": true,
-          },
-          {
             "Id": "m1",
+            "Label": "Dead-Letter Queue not empty",
             "MetricStat": {
               "Metric": {
                 "Dimensions": [
@@ -35422,33 +35247,10 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Namespace": "AWS/SQS",
               },
-              "Period": 300,
+              "Period": 60,
               "Stat": "Maximum",
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubOrchestrationDLQ9C6D9BD4",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
+            "ReturnData": true,
           },
         ],
         "Threshold": 1,
@@ -46553,60 +46355,22 @@ Direct link to the function: /lambda/home#/functions/",
         },
         "AlarmName": "Test/ConstructHub/Ingestion/DLQNotEmpty",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
-        "EvaluationPeriods": 2,
-        "Metrics": [
+        "Dimensions": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "ReturnData": true,
-          },
-          {
-            "Id": "m1",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "ConstructHubIngestionDLQ3E96A5F2",
+                "QueueName",
+              ],
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
           },
         ],
+        "EvaluationPeriods": 2,
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Period": 60,
+        "Statistic": "Maximum",
         "Threshold": 1,
         "TreatMissingData": "notBreaching",
       },
@@ -50058,13 +49822,8 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
         "EvaluationPeriods": 2,
         "Metrics": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "Label": "Dead-Letter Queue not empty",
-            "ReturnData": true,
-          },
-          {
             "Id": "m1",
+            "Label": "Dead-Letter Queue not empty",
             "MetricStat": {
               "Metric": {
                 "Dimensions": [
@@ -50081,33 +49840,10 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Namespace": "AWS/SQS",
               },
-              "Period": 300,
+              "Period": 60,
               "Stat": "Maximum",
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubOrchestrationDLQ9C6D9BD4",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
+            "ReturnData": true,
           },
         ],
         "Threshold": 1,
@@ -61399,60 +61135,22 @@ Direct link to the function: /lambda/home#/functions/",
         },
         "AlarmName": "Test/ConstructHub/Ingestion/DLQNotEmpty",
         "ComparisonOperator": "GreaterThanOrEqualToThreshold",
-        "EvaluationPeriods": 2,
-        "Metrics": [
+        "Dimensions": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "ReturnData": true,
-          },
-          {
-            "Id": "m1",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
+            "Name": "QueueName",
+            "Value": {
+              "Fn::GetAtt": [
+                "ConstructHubIngestionDLQ3E96A5F2",
+                "QueueName",
+              ],
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubIngestionDLQ3E96A5F2",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
           },
         ],
+        "EvaluationPeriods": 2,
+        "MetricName": "ApproximateNumberOfMessagesVisible",
+        "Namespace": "AWS/SQS",
+        "Period": 60,
+        "Statistic": "Maximum",
         "Threshold": 1,
         "TreatMissingData": "notBreaching",
       },
@@ -64646,13 +64344,8 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
         "EvaluationPeriods": 2,
         "Metrics": [
           {
-            "Expression": "m1 + m2",
-            "Id": "expr_1",
-            "Label": "Dead-Letter Queue not empty",
-            "ReturnData": true,
-          },
-          {
             "Id": "m1",
+            "Label": "Dead-Letter Queue not empty",
             "MetricStat": {
               "Metric": {
                 "Dimensions": [
@@ -64669,33 +64362,10 @@ Warning: State Machines executions that sent messages to the DLQ will not show a
                 "MetricName": "ApproximateNumberOfMessagesVisible",
                 "Namespace": "AWS/SQS",
               },
-              "Period": 300,
+              "Period": 60,
               "Stat": "Maximum",
             },
-            "ReturnData": false,
-          },
-          {
-            "Id": "m2",
-            "MetricStat": {
-              "Metric": {
-                "Dimensions": [
-                  {
-                    "Name": "QueueName",
-                    "Value": {
-                      "Fn::GetAtt": [
-                        "ConstructHubOrchestrationDLQ9C6D9BD4",
-                        "QueueName",
-                      ],
-                    },
-                  },
-                ],
-                "MetricName": "ApproximateNumberOfMessagesNotVisible",
-                "Namespace": "AWS/SQS",
-              },
-              "Period": 300,
-              "Stat": "Maximum",
-            },
-            "ReturnData": false,
+            "ReturnData": true,
           },
         ],
         "Threshold": 1,

@@ -1,7 +1,6 @@
 import { Duration, Stack, ArnFormat } from 'aws-cdk-lib';
 import {
   ComparisonOperator,
-  MathExpression,
   Metric,
   MetricOptions,
   Statistic,
@@ -286,33 +285,29 @@ export class Ingestion extends Construct implements IGrantable {
 
     props.monitoring.addLowSeverityAlarm(
       'Ingestion Dead-Letter Queue not empty',
-      new MathExpression({
-        expression: 'm1 + m2',
-        usingMetrics: {
-          m1: this.deadLetterQueue.metricApproximateNumberOfMessagesVisible({
-            period: Duration.minutes(1),
-          }),
-          m2: this.deadLetterQueue.metricApproximateNumberOfMessagesNotVisible({
-            period: Duration.minutes(1),
-          }),
-        },
-      }).createAlarm(this, 'DLQAlarm', {
-        alarmName: `${this.node.path}/DLQNotEmpty`,
-        alarmDescription: [
-          'The dead-letter queue for the Ingestion function is not empty!',
-          '',
-          `RunBook: ${RUNBOOK_URL}`,
-          '',
-          `Direct link to the queue: ${sqsQueueUrl(this.deadLetterQueue)}`,
-          `Direct link to the function: ${lambdaFunctionUrl(this.function)}`,
-        ].join('\n'),
-        comparisonOperator:
-          ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
-        evaluationPeriods: 2,
-        threshold: 1,
-        // SQS does not emit metrics if the queue has been empty for a while, which is GOOD.
-        treatMissingData: TreatMissingData.NOT_BREACHING,
-      })
+      // Only visible messages: nobody consumes from the DLQ, and the
+      // NotVisible metric can glitch to 1 for a single datapoint.
+      this.deadLetterQueue
+        .metricApproximateNumberOfMessagesVisible({
+          period: Duration.minutes(1),
+        })
+        .createAlarm(this, 'DLQAlarm', {
+          alarmName: `${this.node.path}/DLQNotEmpty`,
+          alarmDescription: [
+            'The dead-letter queue for the Ingestion function is not empty!',
+            '',
+            `RunBook: ${RUNBOOK_URL}`,
+            '',
+            `Direct link to the queue: ${sqsQueueUrl(this.deadLetterQueue)}`,
+            `Direct link to the function: ${lambdaFunctionUrl(this.function)}`,
+          ].join('\n'),
+          comparisonOperator:
+            ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+          evaluationPeriods: 2,
+          threshold: 1,
+          // SQS does not emit metrics if the queue has been empty for a while, which is GOOD.
+          treatMissingData: TreatMissingData.NOT_BREACHING,
+        })
     );
 
     props.overviewDashboard.addDLQMetricToDashboard(
@@ -564,7 +559,7 @@ class ReprocessIngestionWorkflow extends Construct {
         startMaxKeysValue,
         token
       ).addRetry({ errors: ['S3.SdkClientException', 'S3.S3Exception'] });
-      
+
       firstTask.next(isThereMore);
 
       // Chain tasks with decreasing MaxKeys values
@@ -579,7 +574,7 @@ class ReprocessIngestionWorkflow extends Construct {
           maxKeys,
           token
         ).addRetry({ errors: ['S3.SdkClientException', 'S3.S3Exception'] });
-        
+
         nextTask.next(isThereMore);
 
         // Chain this task to the previous one using DataLimitExceeded catch
