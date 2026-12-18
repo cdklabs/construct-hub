@@ -229,34 +229,30 @@ export class Orchestration extends Construct {
 
     props.monitoring.addLowSeverityAlarm(
       'Backend Orchestration Dead-Letter Queue is not empty',
-      new MathExpression({
-        expression: 'm1 + m2',
-        label: 'Dead-Letter Queue not empty',
-        usingMetrics: {
-          m1: this.deadLetterQueue.metricApproximateNumberOfMessagesVisible({
-            period: Duration.minutes(1),
-          }),
-          m2: this.deadLetterQueue.metricApproximateNumberOfMessagesNotVisible({
-            period: Duration.minutes(1),
-          }),
-        },
-      }).createAlarm(this, 'DLQAlarm', {
-        alarmName: `${this.deadLetterQueue.node.path}/NotEmpty`,
-        alarmDescription: [
-          'Backend orchestration dead-letter queue is not empty.',
-          '',
-          `RunBook: ${RUNBOOK_URL}`,
-          '',
-          `Direct link to queue: ${sqsQueueUrl(this.deadLetterQueue)}`,
-          'Warning: State Machines executions that sent messages to the DLQ will not show as "failed".',
-        ].join('\n'),
-        comparisonOperator:
-          ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
-        evaluationPeriods: 2,
-        threshold: 1,
-        // SQS does not emit metrics if the queue has been empty for a while, which is GOOD.
-        treatMissingData: TreatMissingData.NOT_BREACHING,
-      })
+      // Only visible messages: nobody consumes from the DLQ, and the
+      // NotVisible metric can glitch to 1 for a single datapoint.
+      this.deadLetterQueue
+        .metricApproximateNumberOfMessagesVisible({
+          period: Duration.minutes(1),
+          label: 'Dead-Letter Queue not empty',
+        })
+        .createAlarm(this, 'DLQAlarm', {
+          alarmName: `${this.deadLetterQueue.node.path}/NotEmpty`,
+          alarmDescription: [
+            'Backend orchestration dead-letter queue is not empty.',
+            '',
+            `RunBook: ${RUNBOOK_URL}`,
+            '',
+            `Direct link to queue: ${sqsQueueUrl(this.deadLetterQueue)}`,
+            'Warning: State Machines executions that sent messages to the DLQ will not show as "failed".',
+          ].join('\n'),
+          comparisonOperator:
+            ComparisonOperator.GREATER_THAN_OR_EQUAL_TO_THRESHOLD,
+          evaluationPeriods: 2,
+          threshold: 1,
+          // SQS does not emit metrics if the queue has been empty for a while, which is GOOD.
+          treatMissingData: TreatMissingData.NOT_BREACHING,
+        })
     );
 
     const sendToDeadLetterQueue = new tasks.SqsSendMessage(
