@@ -1,4 +1,6 @@
 import { pseudoRandomBytes } from 'crypto';
+import { Readable } from 'stream';
+import { buffer } from 'stream/consumers';
 import {
   CodeartifactClient,
   GetPackageVersionAssetCommand,
@@ -163,11 +165,13 @@ test('happy path', async () => {
 
   const stagingKey = `@${detail.packageNamespace}/${detail.packageName}/${detail.packageVersion}/${mockGetPackageVersionAssetResult.packageVersionRevision}/package.tgz`;
 
-  mockS3.on(PutObjectCommand).callsFake((req) => {
+  mockS3.on(PutObjectCommand).callsFake(async ({ Body: body, ...req }) => {
+    // Read the body as the real client does: comparing the stream object alone
+    // does not detect that it was already consumed.
+    expect(await buffer(Readable.from(body))).toEqual(Buffer.from(mockAsset));
     expect(req).toEqual({
       Bucket: mockBucketName,
       Key: stagingKey,
-      Body: mockGetPackageVersionAssetResult.asset!,
       ContentType: 'application/octet-stream',
       Metadata: {
         'Lambda-Log-Group': mockContext.logGroupName,
