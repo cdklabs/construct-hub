@@ -222,6 +222,27 @@ test('completes a request once the registry serves the expected revision', async
   expect(metricValues(MetricName.PACKUMENT_DELAY)).toEqual([]);
 });
 
+test.each([
+  ['a keyword', { keywords: ['cdktn'] }],
+  ['the core library', { peerDependencies: { cdktn: '^0.25.0' } }],
+  ['a provider', { peerDependencies: { '@cdktn/provider-aws': '^26.0.0' } }],
+])('recognizes CDK Terrain libraries by %s', async (_, manifest) => {
+  const doc = packageDoc('for-cdktn', '5-aaaaaa', '1.0.0');
+  Object.assign(doc.versions['1.0.0'] as object, {
+    dependencies: {},
+    keywords: [],
+    ...manifest,
+  });
+  nock(REGISTRY).get('/for-cdktn').reply(200, doc);
+
+  await handler(
+    event(record('m1', { name: 'for-cdktn', expectedRev: 5 })),
+    context
+  );
+
+  expect(stagedPackages()).toEqual([{ name: 'for-cdktn', version: '1.0.0' }]);
+});
+
 test('processes what is served, and waits as long as the request is old before the next attempt', async () => {
   nock(REGISTRY)
     .get('/still-laggy')

@@ -1261,6 +1261,7 @@ for (const [frameworkName, frameworkPackage] of [
   ['aws-cdk', 'aws-cdk-lib'],
   ['cdk8s', 'cdk8s'],
   ['cdktf', 'cdktf'],
+  ['cdktn', 'cdktn'],
 ]) {
   test(`basic happy case with constructs framework (${frameworkName})`, async () => {
     const s3Mock = mockClient(S3Client);

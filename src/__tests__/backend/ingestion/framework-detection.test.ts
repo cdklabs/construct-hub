@@ -90,6 +90,31 @@ describe('cdktf frameworks', () => {
   });
 });
 
+describe('cdktn frameworks', () => {
+  const CDKTN = [{ name: ConstructFrameworkName.CDKTN, majorVersion: 0 }];
+
+  it('detects the core library', () => {
+    const assembly = { name: 'cdktn', version: '0.25.3' };
+    expect(detectConstructFrameworks(assembly as Assembly)).toEqual(CDKTN);
+  });
+
+  it('detects cdktn dependencies, and not as cdktf', () => {
+    expect(frameworkForDeps(['cdktn@0.25.0'])).toEqual(CDKTN);
+  });
+
+  it('ignores cdktn provider versions', () => {
+    expect(
+      frameworkForDeps(['cdktn@0.25.0', '@cdktn/provider-aws@26.1.0'])
+    ).toEqual(CDKTN);
+  });
+
+  it('keeps @cdktn providers that still depend on cdktf as cdktf', () => {
+    expect(
+      frameworkForDeps(['cdktf@0.21.0', '@cdktn/provider-aws@21.23.0'])
+    ).toEqual([{ name: ConstructFrameworkName.CDKTF, majorVersion: 0 }]);
+  });
+});
+
 it('classifies non-frameworks', () => {
   const assembly = { name: 'constructs', version: '10.0.0' };
   expect(detectConstructFrameworks(assembly as Assembly)).toEqual([]);
