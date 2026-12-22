@@ -214,6 +214,44 @@ describe('Tag conditional logic', () => {
     expect(isTagApplicable(condition, { pkg, readme })).toBe(true);
   });
 
+  test('String starts with, missing field', () => {
+    // GIVEN
+    const pkg = {};
+    const readme = '';
+
+    // THEN
+    const condition = TagCondition.field('homepage')
+      .startsWith('https://')
+      .bind();
+    expect(isTagApplicable(condition, { pkg, readme })).toBe(false);
+  });
+
+  test('String starts with, number field', () => {
+    // GIVEN
+    const pkg = {
+      NUMBER_KEY: 42,
+    };
+    const readme = '';
+
+    // THEN
+    const condition = TagCondition.field('NUMBER_KEY').startsWith('4').bind();
+    expect(isTagApplicable(condition, { pkg, readme })).toBe(false);
+  });
+
+  test('String starts with, array field', () => {
+    // GIVEN
+    const pkg = {
+      ARRAY_KEY: ['https://example.com'],
+    };
+    const readme = '';
+
+    // THEN
+    const condition = TagCondition.field('ARRAY_KEY')
+      .startsWith('https://')
+      .bind();
+    expect(isTagApplicable(condition, { pkg, readme })).toBe(false);
+  });
+
   describe('Logic operators', () => {
     // GIVEN
     const key = 'STRING_KEY';

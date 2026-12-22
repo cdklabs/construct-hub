@@ -132,8 +132,8 @@ export function isTagApplicable(
     [TagConditionLogicType.INCLUDES]: createFieldComparator((field, val) =>
       checkIncludes(field, val, config.options)
     ),
-    [TagConditionLogicType.STARTS_WITH]: createFieldComparator((field, val) =>
-      field.startsWith(val)
+    [TagConditionLogicType.STARTS_WITH]: createFieldComparator(
+      (field, val) => typeof field === 'string' && field.startsWith(val)
     ),
     [TagConditionLogicType.NOT]: not,
   };
