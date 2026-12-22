@@ -61,12 +61,6 @@ export async function logInWithCodeArtifact({
     'set',
     `${protoRelativeEndpoint}:_authToken=${authorizationToken}`
   );
-  await shellOut(
-    'npm',
-    'config',
-    'set',
-    `${protoRelativeEndpoint}:always-auth=true`
-  );
 }
 
 /**
