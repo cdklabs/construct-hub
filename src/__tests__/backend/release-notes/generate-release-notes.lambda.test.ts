@@ -175,6 +175,60 @@ test('When repository uses git@github.com url', async () => {
   );
 });
 
+test('When repository name ends with ".git" uses https://github.com url', async () => {
+  const PKG_JSON_GITHUB_REPO_URL = {
+    ...MOCKED_PACKAGE_JSON,
+    repository: {
+      url: `https://github.com/${MOCK_PKG_REPO_OWNER}/foo.github.io.git`,
+      directory: MOCK_PKG_DIRECTORY,
+    },
+  };
+
+  extractObjectMock.mockResolvedValueOnce({
+    packageJson: Buffer.from(JSON.stringify(PKG_JSON_GITHUB_REPO_URL)),
+  });
+
+  await expect(
+    handler({ tarballUri: MOCK_TARBALL_URI }, {} as any)
+  ).resolves.toEqual({ error: null, releaseNotes: MOCKED_RELEASE_NOTES });
+
+  expect(generateReleaseNotes).toHaveBeenCalledTimes(1);
+  expect(generateReleaseNotes).toHaveBeenCalledWith(
+    MOCK_PKG_REPO_OWNER,
+    'foo.github.io',
+    MOCK_PKG_NAME,
+    MOCK_PKG_VERSION,
+    MOCK_PKG_DIRECTORY
+  );
+});
+
+test('When repository name ends with ".git" uses git@github.com url', async () => {
+  const PKG_JSON_GITHUB_REPO_URL = {
+    ...MOCKED_PACKAGE_JSON,
+    repository: {
+      url: `git@github.com:${MOCK_PKG_REPO_OWNER}/foo.github.io.git`,
+      directory: MOCK_PKG_DIRECTORY,
+    },
+  };
+
+  extractObjectMock.mockResolvedValueOnce({
+    packageJson: Buffer.from(JSON.stringify(PKG_JSON_GITHUB_REPO_URL)),
+  });
+
+  await expect(
+    handler({ tarballUri: MOCK_TARBALL_URI }, {} as any)
+  ).resolves.toEqual({ error: null, releaseNotes: MOCKED_RELEASE_NOTES });
+
+  expect(generateReleaseNotes).toHaveBeenCalledTimes(1);
+  expect(generateReleaseNotes).toHaveBeenCalledWith(
+    MOCK_PKG_REPO_OWNER,
+    'foo.github.io',
+    MOCK_PKG_NAME,
+    MOCK_PKG_VERSION,
+    MOCK_PKG_DIRECTORY
+  );
+});
+
 test('When repository info is missing sends "UnSupportedRepo"', async () => {
   const PKG_JSON_WITHOUT_REPO = {
     ...MOCKED_PACKAGE_JSON,
