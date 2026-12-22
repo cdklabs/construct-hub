@@ -1,6 +1,8 @@
 import type * as child_process from 'child_process';
 import { randomBytes } from 'crypto';
-
+import { mkdtempSync, readFileSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
 import { EventEmitter } from 'stream';
 import {
   CodeartifactClient,
@@ -39,7 +41,6 @@ test('logInWithCodeArtifact', async () => {
   const configToSet = new Set([
     `registry=${endpoint}`,
     `${protoEndpoint}:_authToken=${authorizationToken}`,
-    `${protoEndpoint}:always-auth=true`,
   ]);
   mockSpawn.mockImplementation(
     (
@@ -80,6 +81,48 @@ test('logInWithCodeArtifact', async () => {
       durationSeconds: 0,
     }
   );
+});
+
+test('logInWithCodeArtifact only uses settings that npm accepts', async () => {
+  // GIVEN
+  const authorizationToken = randomBytes(64).toString('hex');
+  codeArtifactMock.on(GetAuthorizationTokenCommand).resolves({
+    authorizationToken,
+  });
+
+  // Run the real npm, with a clean environment so it writes to a temporary
+  // `.npmrc` and never to the one of the user running the tests.
+  const home = mkdtempSync(join(tmpdir(), 'npm-login-'));
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const mockSpawn = require('child_process').spawn as jest.MockedFunction<
+    typeof child_process.spawn
+  >;
+  const { spawn } = jest.requireActual<typeof child_process>('child_process');
+  mockSpawn.mockImplementation(
+    (cmd: string, args: readonly string[], opts: child_process.SpawnOptions) =>
+      spawn(cmd, args, {
+        ...opts,
+        cwd: home,
+        env: { HOME: home, PATH: process.env.PATH },
+      })
+  );
+
+  try {
+    // WHEN
+    await logInWithCodeArtifact({
+      endpoint: 'https://fake.npm.endpoint/npm/repo/',
+      domain: 'fake-domain-name',
+    });
+
+    // THEN
+    const npmrc = readFileSync(join(home, '.npmrc'), 'utf-8');
+    expect(npmrc.trim().split('\n')).toEqual([
+      'registry=https://fake.npm.endpoint/npm/repo/',
+      `//fake.npm.endpoint/npm/repo/:_authToken=${authorizationToken}`,
+    ]);
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
 });
 
 class MockChildProcess
