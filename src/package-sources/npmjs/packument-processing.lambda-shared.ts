@@ -27,6 +27,7 @@ const CONSTRUCT_KEYWORDS: ReadonlySet<string> = new Set([
   'awscdk',
   'cdk8s',
   'cdktf',
+  'cdktn',
 ]);
 
 /**
@@ -382,6 +383,7 @@ export async function getRelevantVersionInfos(
    * Package is one of the known construct framework's first party packages:
    * - @aws-cdk/*
    * - @cdktf/*
+   * - cdktn or @cdktn/*
    * - cdk8s or cdk8s-plus
    */
   function isConstructFrameworkPackage(name: string): boolean {
@@ -399,7 +401,10 @@ export async function getRelevantVersionInfos(
       /^cdk8s-plus(?:-(?:17|20|21|22))?$/.test(name) ||
       // CDKTf packages
       name === 'cdktf' ||
-      name.startsWith('@cdktf/')
+      name.startsWith('@cdktf/') ||
+      // CDK Terrain packages
+      name === 'cdktn' ||
+      name.startsWith('@cdktn/')
     );
   }
 }

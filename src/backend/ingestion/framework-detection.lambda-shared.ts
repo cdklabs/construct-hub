@@ -8,6 +8,7 @@ export const enum ConstructFrameworkName {
   AWS_CDK = 'aws-cdk',
   CDK8S = 'cdk8s',
   CDKTF = 'cdktf',
+  CDKTN = 'cdktn',
 }
 
 export interface ConstructFramework {
@@ -40,6 +41,9 @@ const FRAMEWORK_MATCHERS: Record<
   // cdktf providers dependencies ("@cdktf/provider-xxx") are major versioned
   // differently than the core library, so do not take them into account
   [ConstructFrameworkName.CDKTF]: (name: string) => name === 'cdktf',
+  // CDK Terrain, the community fork of cdktf. Providers ("@cdktn/provider-xxx")
+  // are versioned separately from the core library here, too.
+  [ConstructFrameworkName.CDKTN]: (name: string) => name === 'cdktn',
 };
 
 /**
@@ -94,6 +98,7 @@ export function detectConstructFrameworks(
       ConstructFrameworkName.AWS_CDK,
       ConstructFrameworkName.CDK8S,
       ConstructFrameworkName.CDKTF,
+      ConstructFrameworkName.CDKTN,
     ]) {
       const matchesFramework = FRAMEWORK_MATCHERS[frameworkName];
       if (matchesFramework(packageName)) {
