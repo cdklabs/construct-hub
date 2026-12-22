@@ -127,7 +127,7 @@ export const handler = metricScope(
         new PutObjectCommand({
           Bucket: stagingBucket,
           Key: stagingKey,
-          Body: asset,
+          Body: tarball,
           ContentType: 'application/octet-stream',
           Metadata: {
             'Lambda-Log-Group': context.logGroupName,
