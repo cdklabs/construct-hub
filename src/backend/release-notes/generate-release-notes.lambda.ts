@@ -147,7 +147,7 @@ function getGithubRepoDetails(
       const [owner, repo = ''] = slug.split('/');
       return {
         owner,
-        repo: repo.replace('.git', ''),
+        repo: repo.replace(/\.git$/, ''),
         directory: repositoryDetails.directory,
       };
     } else if (repositoryDetails.url.startsWith('git@github.com:')) {
@@ -155,7 +155,7 @@ function getGithubRepoDetails(
       const [owner, repo = ''] = slug.split('/');
       return {
         owner,
-        repo: repo.replace('.git', ''),
+        repo: repo.replace(/\.git$/, ''),
         directory: repositoryDetails.directory,
       };
     }
