@@ -6,7 +6,7 @@ import { TypeScriptProject } from 'projen/lib/typescript';
 
 const BUNDLE_DIR_ENV = 'BUNDLE_DIR';
 const ECS_TASK_MEMORY_LIMIT_DEFINITIONS: { [key: string]: number } = {
-  'backend/transliterator/transliterator.ecstask.ts': 8192,
+  'backend/transliterator/transliterator.ecstask.ts': 16384,
 };
 
 function newEcsTask(

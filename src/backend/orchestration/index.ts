@@ -359,9 +359,11 @@ export class Orchestration extends Construct {
 
     // @cdktn/provider-awscc is the biggest known package (3,979 submodules) and runs in ~15min,
     // (aws-cdk-lib runs in ~8min).
+    // Packages whose Rosetta tablet is missing translations need Rosetta to compile those
+    // examples live for every language, which can take ~12min per language.
     // We give the task some generous extra allowance to complete.
     // If the task exceeds the runtime, it's very likely that there is an issue with the task execution.
-    const transliteratorTimeout = Duration.minutes(30);
+    const transliteratorTimeout = Duration.minutes(60);
 
     this.ecsCluster = new Cluster(this, 'Cluster', {
       containerInsights: true,
